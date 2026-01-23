@@ -18,7 +18,8 @@ def sauvegarder_donnees(crypte:str,decalage:int):
 
     except FileNotFoundError:
         fichier=open("Portefeuille.bin",'wb')
-    pickle.dump(constructeurCode(crypte,decalage),fichier)
+    mot:Code=constructeurCode(crypte,decalage)
+    pickle.dump(mot,fichier)
     fichier.close()
     return
 
@@ -36,5 +37,3 @@ def lire_donnees():
         except EOFError:
             fini=True
     return 
-
-lire_donnees()

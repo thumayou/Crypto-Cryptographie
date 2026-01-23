@@ -38,37 +38,37 @@ def sauvegarder():
     return
 
 
+if __name__=="__main__":
+    #Fenêtre
+    Fenetre = Tk()
+    Fenetre.title('Cryptographie')
+    #Definition des variables
+    clair = StringVar()
+    crypte = StringVar()
+    Decalage = StringVar()
+    #Labels
+    nom = Label(Fenetre, text = 'Clair :')
+    pnom = Label(Fenetre, text = 'Crypté :')
+    LBLDecal = Label(Fenetre, text='Décalage:')
+    #Entries
+    textecrypte = Entry(Fenetre, width=50, textvariable=crypte)
+    texteclair = Entry(Fenetre, width=50, textvariable=clair)
+    EntDecal = Entry(Fenetre, width=50, textvariable=Decalage)
+    #Buttons
+    BtnCoder = Button(Fenetre, text =' Coder', command=afficheCrypte)
+    BtnDecoder = Button(Fenetre, text =' Decoder', command=afficheDecode)
+    Btnquitter = Button(Fenetre, text =' quitter', command=quitter)
+    BtnSauver = Button(Fenetre, text=' Sauvegarder ', command=sauvegarder)
+    #Grille
+    nom.grid(row=0, column=1)
+    pnom.grid(row=1, column=1)
+    texteclair.grid(row=0, column=2)
+    textecrypte.grid(row=1, column=2)
+    Btnquitter.grid(row=0, column=0)
+    BtnCoder.grid(row=0, column=3)
+    BtnDecoder.grid(row=1, column=3)
+    EntDecal.grid(row=2, column=2)
+    LBLDecal.grid(row=2, column=1)
+    BtnSauver.grid(row=2,column=3)
 
-#Fenêtre
-Fenetre = Tk()
-Fenetre.title('Cryptographie')
-#Definition des variables
-clair = StringVar()
-crypte = StringVar()
-Decalage = StringVar()
-#Labels
-nom = Label(Fenetre, text = 'Clair :')
-pnom = Label(Fenetre, text = 'Crypté :')
-LBLDecal = Label(Fenetre, text='Décalage:')
-#Entries
-textecrypte = Entry(Fenetre, width=50, textvariable=crypte)
-texteclair = Entry(Fenetre, width=50, textvariable=clair)
-EntDecal = Entry(Fenetre, width=50, textvariable=Decalage)
-#Buttons
-BtnCoder = Button(Fenetre, text =' Coder', command=afficheCrypte)
-BtnDecoder = Button(Fenetre, text =' Decoder', command=afficheDecode)
-Btnquitter = Button(Fenetre, text =' quitter', command=quitter)
-BtnSauver = Button(Fenetre, text=' Sauvegarder ', command=sauvegarder)
-#Grille
-nom.grid(row=0, column=1)
-pnom.grid(row=1, column=1)
-texteclair.grid(row=0, column=2)
-textecrypte.grid(row=1, column=2)
-Btnquitter.grid(row=0, column=0)
-BtnCoder.grid(row=0, column=3)
-BtnDecoder.grid(row=1, column=3)
-EntDecal.grid(row=2, column=2)
-LBLDecal.grid(row=2, column=1)
-BtnSauver.grid(row=3,column=3)
-
-Fenetre.mainloop()
+    Fenetre.mainloop()
