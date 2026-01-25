@@ -1,5 +1,5 @@
 import pickle
-
+import time
 
 class Code:
     crypte:str
@@ -23,17 +23,28 @@ def sauvegarder_donnees(crypte:str,decalage:int):
     fichier.close()
     return
 
-def lire_donnees():
+def lire_donnees()->list[Code]:
+    liste:list[Code]
+    liste=[]
     try:
         fichier=open("Portefeuille.bin",'rb')
     except FileNotFoundError:
         print("Erreur, le fichier Portefeuille.bin n'a pas été trouvé")
-        return
+        return liste
     fini:bool=False
     while not fini:
         try:
             mot:Code=pickle.load(fichier)
-            print(mot.crypte,mot.decalage,sep=' : ')
+            liste.append(mot)
         except EOFError:
             fini=True
-    return 
+    return liste
+
+def dictionnaire() -> dict[str,int]: 
+    dico:dict[str,int]
+    dico={}
+    liste=lire_donnees()
+    for elem in liste:
+        if elem.crypte not in dico:
+            dico[elem.crypte]=elem.decalage
+    return dico
