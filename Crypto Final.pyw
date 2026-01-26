@@ -47,7 +47,7 @@ def afficherPortefeuille():
     listecles:list[str]=list(dico.keys())
     #lignes de la grille
     for i in range(0,len(dico)):
-        labelLigne=Label(FenetreP,text=dico[listecles[i]],bg='black',fg='white')
+        labelLigne=Label(FenetreP,text=listecles[i],bg='black',fg='white')
         BtnDecoderLigne=Button(FenetreP,text='decoder',command=afficheDecode,bg='gray13',fg='white')
         entryLigne=Entry(FenetreP,textvariable=clair,bg='gray13',fg='white')
         labelLigne.grid(row=i,column=1)
@@ -94,4 +94,3 @@ if __name__=="__main__":
     BtnPortefeuille.grid(row=3,column=2)
 
     Fenetre.mainloop()
-    
